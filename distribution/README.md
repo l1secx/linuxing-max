@@ -4,17 +4,21 @@ Omarchy's built-in theme picker lists community themes from the
 [`omacom/omarchy-site`](https://github.com/omacom/omarchy-site) repo. Getting
 listed is one pull request, and everything it needs lives in this folder.
 
-> **Note:** the listing requires a *public* repository. Linuxing Max is
-> currently private, so this folder is ready for the day it is made public.
+> **Note:** the listing requires a *public* repository. Linuxing Max lives at
+> <https://github.com/l1secx/linuxing-max>.
 
 ## What the PR adds
 
 1. **`assets/themes/linuxing-max.webp`** — copy of `linuxing-max.webp` here
-   (16:9, 1920×1080).
-2. **One entry in `src/data/themes.json`** (keep the array sorted by `name`):
+   (16:9, 1200×675, under 100 KB).
+2. **One figure block in `themes/index.html`** (keep the figures in
+   alphabetical order):
 
-```json
-{ "repo": "https://github.com/l1secc/linuxing-max", "image": "/assets/themes/linuxing-max.webp", "name": "Linuxing Max" }
+```html
+<figure class="themes__theme">
+  <a href="https://github.com/l1secx/linuxing-max"><img src="/assets/themes/linuxing-max.webp" alt="Linuxing Max theme" loading="lazy" decoding="async"></a>
+  <figcaption><a href="https://github.com/l1secx/linuxing-max">Linuxing Max</a></figcaption>
+</figure>
 ```
 
 ## Steps
@@ -24,13 +28,13 @@ gh repo fork omacom/omarchy-site --clone --remote
 cd omarchy-site
 git checkout -b add-linuxing-max
 cp /path/to/linuxing-max/distribution/linuxing-max.webp assets/themes/
-$EDITOR src/data/themes.json          # add the entry above, keep alphabetical
+$EDITOR themes/index.html             # add the figure above, keep alphabetical
 npm install && npm run build          # optional local check
-git add assets/themes/linuxing-max.webp src/data/themes.json
+git add assets/themes/linuxing-max.webp themes/index.html
 git commit -m "Add Linuxing Max theme"
 git push -u origin add-linuxing-max
 gh pr create --repo omacom/omarchy-site --title "Add Linuxing Max theme" \
-  --body "Linuxing Max is a dark Linux/security theme with four whole-system colour schemes and a soft glass look. Repo: https://github.com/l1secc/linuxing-max"
+  --body "Linuxing Max is a dark Linux/security theme with one green palette and six terminal-scene wallpapers. Repo: https://github.com/l1secx/linuxing-max"
 ```
 
 ## Before submitting — checklist
@@ -40,3 +44,4 @@ gh pr create --repo omacom/omarchy-site --title "Add Linuxing Max theme" \
       `vscode.json`. Wallpapers, palettes and `tools/` are the only extras.
 - [x] All wallpapers are original procedural artwork (see `CREDITS.md`).
 - [x] `preview.webp` / `linuxing-max.webp` are 16:9.
+- [x] `assets/themes/linuxing-max.webp` is 1200×675 and under 100 KB.

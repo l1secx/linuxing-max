@@ -5,14 +5,14 @@
 #  Pulls the theme through Omarchy's own installer, then runs its bootstrap so
 #  the scheme switcher lands on your PATH. Run it without cloning first:
 #
-#    bash <(curl -fsSL https://raw.githubusercontent.com/l1secc/linuxing-max/main/tools/bootstrap.sh)
+#    bash <(curl -fsSL https://raw.githubusercontent.com/l1secx/linuxing-max/main/tools/bootstrap.sh)
 #
 #  Set LINUXING_REPO to use a fork, LINUXING_NO_BOOTSTRAP=1 to skip the
 #  bootstrap.
 # ============================================================================
 set -euo pipefail
 
-REPO="${LINUXING_REPO:-https://github.com/l1secc/linuxing-max.git}"
+REPO="${LINUXING_REPO:-https://github.com/l1secx/linuxing-max.git}"
 THEME_DIR="$HOME/.config/omarchy/themes/linuxing-max"
 
 # `omarchy theme install` removes any existing theme dir before cloning, so

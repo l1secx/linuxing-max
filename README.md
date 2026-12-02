@@ -20,10 +20,10 @@ glides through the terminal" feel.
 
 ```bash
 # one-command install (clones + bootstraps)
-bash <(curl -fsSL https://raw.githubusercontent.com/l1secc/linuxing-max/main/tools/bootstrap.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/l1secx/linuxing-max/main/tools/bootstrap.sh)
 
 # …or, step by step:
-omarchy theme install https://github.com/l1secc/linuxing-max
+omarchy theme install https://github.com/l1secx/linuxing-max
 ~/.config/omarchy/themes/linuxing-max/tools/install.sh
 
 # switch the wallpaper (the palette stays green)
