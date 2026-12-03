@@ -92,7 +92,8 @@ The tools bootstrap installs, idempotently:
   `theme-set` hook so `omarchy theme update` / re-applying the theme keeps
   everything current.
 
-Uninstall with `linuxing-max-tools/install.sh --uninstall`.
+Uninstall by running `install.sh --uninstall` from the tools repository (or
+from the fetched `~/.local/share/linuxing-max/tools` copy).
 
 ---
 
