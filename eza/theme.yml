@@ -9,7 +9,7 @@
 #  Colours are named ANSI slots, so they follow whichever palette the active
 #  Omarchy theme puts in those slots instead of pinning hex values.
 #
-#  Installed to ~/.config/eza/theme.yml by tools/linuxing-bootstrap.
+#  Installed to ~/.config/eza/theme.yml by linuxing-max-tools/linuxing-bootstrap.
 # ============================================================================
 
 filekinds:

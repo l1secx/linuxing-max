@@ -8,9 +8,12 @@ wallpapers** all in the same green look. Soft squircle corners, glassmorphism
 blur, reduced window opacity and a rich animation set round out the "Linuxing
 glides through the terminal" feel.
 
-> Installs through Omarchy's own `omarchy theme install` (a `colors.toml`-driven,
-> code-free theme); a one-time bootstrap then puts the wallpaper switcher and the
-> soft look in place.
+> **Code-free theme.** This repository ships theme data only: colours, shell
+> and GTK tokens, backgrounds and previews. Omarchy's `omarchy theme install`
+> clones it and never runs code from it. The optional soft look and the
+> wallpaper switcher live in the separate
+> [**linuxing-max-tools**](https://github.com/l1secx/linuxing-max-tools)
+> repository, as Omarchy's theme rules require.
 
 ![Linuxing Max on an Omarchy desktop](screenshot.webp)
 
@@ -19,19 +22,23 @@ glides through the terminal" feel.
 ## Quick start
 
 ```bash
-# one-command install (clones + bootstraps)
-bash <(curl -fsSL https://raw.githubusercontent.com/l1secx/linuxing-max/main/tools/bootstrap.sh)
-
-# …or, step by step:
+# 1. the theme itself (colour/config data, no code)
 omarchy theme install https://github.com/l1secx/linuxing-max
-~/.config/omarchy/themes/linuxing-max/tools/install.sh
+omarchy theme set 'Linuxing Max'
 
-# switch the wallpaper (the palette stays green)
+# 2. optional: soft glass look + wallpaper switcher
+bash <(curl -fsSL https://raw.githubusercontent.com/l1secx/linuxing-max-tools/main/bootstrap.sh)
+
+# 3. switch the wallpaper (the palette stays green)
 linuxing-scheme            # next wallpaper
 linuxing-scheme recon      # jump to one by name
 linuxing-scheme prev       # previous
 linuxing-scheme list       # show them
 ```
+
+Step 2 is optional — the theme works without it. It adds the rounded/blurred
+look, terminal translucency, eza colours, GTK overrides and a `theme-set`
+hook that keeps them current after `omarchy theme update`.
 
 ---
 
@@ -58,43 +65,34 @@ Every wallpaper is a terminal scene in the same green palette:
 
 ---
 
-## How it works
-
-### What `omarchy theme install` does
+## What `omarchy theme install` does
 
 Omarchy clones this repo into `~/.config/omarchy/themes/linuxing-max`, keeps
-every colour/config file, and **drops the files that would run code** —
-`*.lua`, terminal configs and `vscode.json` are regenerated from `colors.toml`
-by Omarchy itself. That is deliberate: a theme pulled from a repo can never run
-code on your machine by itself.
+every colour/config file, and **drops the files that would run code**.
+Regenerated files such as `*.lua`, terminal configs and `vscode.json` come
+from `colors.toml`, so a repo-installed theme can never run code on your
+machine by itself.
 
-### What the bootstrap adds (the one-time step you run yourself)
+That is why this repository contains **no `tools/` directory** and no Lua
+sources. The optional extras are installed from the separate
+[linuxing-max-tools](https://github.com/l1secx/linuxing-max-tools) repository.
 
-`tools/install.sh` → `tools/linuxing-bootstrap` installs, idempotently:
+## What the optional bootstrap adds
 
-- **`~/.config/hypr/looknfeel.lua`** — rounded squircle corners (`rounding 16`),
-  glassmorphism blur, soft shadows, reduced window opacity (`0.92 / 0.85`) and
-  the full animation set. This is the only thing a cloned theme cannot ship.
+The tools bootstrap installs, idempotently:
+
+- **`~/.config/hypr/looknfeel.lua`** — rounded squircle corners
+  (`rounding 16`), glassmorphism blur, soft shadows, reduced window opacity
+  (`0.92 / 0.85`) and the full animation set.
 - **foot terminal translucency** — `alpha=0.82`, text stays crisp.
 - **eza file-kind colours** — folders phosphor green, text stays white.
 - **native GTK overrides** — symlinked at `~/.config/gtk-{3,4}.0/gtk.css` so
   they follow `omarchy theme set`.
-- **`linuxing-scheme` on your PATH** (the wallpaper switcher), plus a `theme-set`
-  hook so `omarchy theme update` / re-applying the theme keeps everything current.
+- **`linuxing-scheme` on your PATH** (the wallpaper switcher), plus a
+  `theme-set` hook so `omarchy theme update` / re-applying the theme keeps
+  everything current.
 
-Uninstall with `~/.config/omarchy/themes/linuxing-max/tools/install.sh --uninstall`.
-
-### The renderer
-
-`tools/linuxing_generate.py` renders the single green palette from
-`tools/template/*` into the repo root (swapping `@token@` placeholders): the
-terminal canvas is true black, the ink is a green-tinted near-white, and the
-accent / desktop-chrome surfaces / selection / cursor / 3-stop window border all
-follow the green. Re-run it after editing the templates:
-
-```bash
-python3 tools/linuxing_generate.py
-```
+Uninstall with `linuxing-max-tools/install.sh --uninstall`.
 
 ---
 
@@ -110,36 +108,33 @@ linuxing-max/
 ├── icons.theme            # Yaru-prussiangreen (change to taste)
 ├── chromium.theme         # browser chrome tint
 ├── eza/theme.yml          # file-kind colours
-├── foot/linuxing-foot.ini.example # translucent terminal block (source for the bootstrap)
-├── hypr/looknfeel.lua.example     # animations + rounding + blur + opacity (source for the bootstrap)
 ├── backgrounds/           # the green terminal wallpapers
-├── tools/
-│   ├── linuxing_generate.py      # green palette renderer
-│   ├── linuxing-scheme           # wallpaper switcher (on PATH)
-│   ├── linuxing-bootstrap        # soft look installer
-│   ├── generate-wallpapers.sh    # wallpaper generator
-│   ├── install.sh                # bootstrap + hook
-│   └── bootstrap.sh              # curl one-liner
 ├── preview.webp / .jpg    # theme-picker thumbnail
 ├── screenshot.webp        # real desktop shot (README hero)
 ├── docs/                  # wallpaper thumbnails embedded in this README
 └── distribution/          # for the omarchy-site community listing
 ```
 
+All executable tooling — palette renderer, wallpaper generator, switcher,
+soft-look installer and one-command bootstrap — lives in
+[linuxing-max-tools](https://github.com/l1secx/linuxing-max-tools).
+
 ---
 
 ## Tuning
 
-**Softer / more rounded** — edit `hypr/looknfeel.lua.example` and re-run
-`tools/linuxing-bootstrap`:
+**Softer / more rounded** — edit `~/.config/hypr/looknfeel.lua` after the
+bootstrap, or change `looknfeel.lua.example` in the tools repository and
+re-run `linuxing-bootstrap`:
 
 - `decoration.rounding` — `10` subtle, `16` this, `22` bubbly.
 - `o.window(... { opacity = "0.92 0.85" })` — `"0.96 0.92"` barely there,
   `"0.88 0.80"` bold.
-- `foot/linuxing-foot.ini.example` `alpha` — `0.82` default, `0.78` more transparent.
+- foot `alpha` — `0.82` default, `0.78` more transparent.
 
-**More/less translucent surfaces** — the `*-alpha` keys in
-`tools/template/shell.toml`, then `python3 tools/linuxing_generate.py`.
+**More/less translucent surfaces** — the `*-alpha` keys in `shell.toml` (or in
+the tools repository's `template/shell.toml`, then re-render with
+`linuxing_generate.py`).
 
 **Different icons** — edit `icons.theme` (any installed icon theme).
 
@@ -148,9 +143,11 @@ linuxing-max/
 ## Wallpapers
 
 Original, procedurally generated 1920×1080 green terminal scenes (terminal,
-recon, developer, editor, root, omarchy). Regenerate with
-`tools/generate-wallpapers.sh` (needs ImageMagick 7 and the JetBrainsMono Nerd
-Font). Drop your own into `~/.config/omarchy/backgrounds/linuxing-max/`.
+recon, developer, editor, root, omarchy). Regenerate them with
+`generate-wallpapers.sh` from the
+[tools repository](https://github.com/l1secx/linuxing-max-tools) (needs
+ImageMagick 7 and the JetBrainsMono Nerd Font). Drop your own into
+`~/.config/omarchy/backgrounds/linuxing-max/`.
 
 ---
 

@@ -5,7 +5,9 @@ Omarchy's built-in theme picker lists community themes from the
 listed is one pull request, and everything it needs lives in this folder.
 
 > **Note:** the listing requires a *public* repository. Linuxing Max lives at
-> <https://github.com/l1secx/linuxing-max>.
+> <https://github.com/l1secx/linuxing-max>. The theme repository is
+> deliberately code-free; the optional tools live in the separate
+> [linuxing-max-tools](https://github.com/l1secx/linuxing-max-tools) repository.
 
 ## What the PR adds
 
@@ -40,8 +42,11 @@ gh pr create --repo omacom/omarchy-site --title "Add Linuxing Max theme" \
 ## Before submitting — checklist
 
 - [x] `omarchy theme install <url>` works and applies the theme.
-- [x] Installed theme is colours-only: no Lua, no terminal configs, no
-      `vscode.json`. Wallpapers, palettes and `tools/` are the only extras.
+- [x] Installed theme is data-only: no scripts, hooks, plugins, widgets,
+      installers or build tools. Wallpapers, palettes and the eza/GTK data are
+      the only extras.
+- [x] Optional soft-look and wallpaper-switcher tooling lives in
+      [linuxing-max-tools](https://github.com/l1secx/linuxing-max-tools).
 - [x] All wallpapers are original procedural artwork (see `CREDITS.md`).
 - [x] `preview.webp` / `linuxing-max.webp` are 16:9.
 - [x] `assets/themes/linuxing-max.webp` is 1200×675 and under 100 KB.

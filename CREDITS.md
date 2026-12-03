@@ -3,7 +3,8 @@
 Linuxing Max is original work. It does not bundle third-party artwork.
 
 - **Wallpapers** — procedurally generated for this theme with ImageMagick
-  (`tools/generate-wallpapers.sh`). No external images are used.
+  ([`linuxing-max-tools/generate-wallpapers.sh`](https://github.com/l1secx/linuxing-max-tools)).
+  No external images are used.
 - **Font reference** — the wallpapers and waybar styles reference
   [JetBrainsMono Nerd Font](https://www.nerdfonts.com/) (JetBrains Mono +
   Nerd Font), licensed under the SIL Open Font License 1.1.
